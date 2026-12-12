@@ -94,16 +94,29 @@
     ctaObserver.observe(contactSection);
   }
 
-  /* ---------- Yandex Forms embed ---------- */
+  /* ---------- Embedded forms: Google Forms / Yandex Forms ---------- */
   const mount = document.getElementById("yandex-form-mount");
   const slot = document.getElementById("yandex-form-slot");
   const nativeForm = document.getElementById("lead-form");
   if (mount && slot) {
-    const src = (mount.getAttribute("data-yandex-form") || "").trim();
-    if (src) {
+    const googleSrc = (mount.getAttribute("data-google-form") || "").trim();
+    const yandexSrc = (mount.getAttribute("data-yandex-form") || "").trim();
+    let embedSrc = googleSrc || yandexSrc;
+
+    if (embedSrc) {
+      if (googleSrc) {
+        try {
+          const embedUrl = new URL(googleSrc);
+          embedUrl.searchParams.set("embedded", "true");
+          embedSrc = embedUrl.toString();
+        } catch (error) {
+          /* оставляем ссылку как есть */
+        }
+      }
+
       const iframe = document.createElement("iframe");
-      iframe.src = src;
-      iframe.title = "Форма заявки на консультацию";
+      iframe.src = embedSrc;
+      iframe.title = googleSrc ? "Форма заявки Google" : "Форма заявки на консультацию";
       iframe.loading = "lazy";
       iframe.setAttribute(
         "allow",
@@ -116,19 +129,21 @@
       const note = mount.querySelector(".form-note");
       if (note) note.hidden = true;
 
-      window.addEventListener("message", function (event) {
-        if (!event.origin || event.origin.indexOf("yandex") === -1) return;
-        const data = event.data;
-        let height = 0;
-        if (typeof data === "number") height = data;
-        if (data && typeof data === "object") {
-          height = data.height || (data.data && data.data.height) || 0;
-        }
-        if (height && height > 300 && height < 4000) {
-          iframe.style.height = height + "px";
-          iframe.style.minHeight = height + "px";
-        }
-      });
+      if (yandexSrc && !googleSrc) {
+        window.addEventListener("message", function (event) {
+          if (!event.origin || event.origin.indexOf("yandex") === -1) return;
+          const data = event.data;
+          let height = 0;
+          if (typeof data === "number") height = data;
+          if (data && typeof data === "object") {
+            height = data.height || (data.data && data.data.height) || 0;
+          }
+          if (height && height > 300 && height < 4000) {
+            iframe.style.height = height + "px";
+            iframe.style.minHeight = height + "px";
+          }
+        });
+      }
     }
   }
 
@@ -167,10 +182,21 @@
     const nameInput = document.getElementById("name");
     const topicSelect = document.getElementById("topic");
     const consentInput = document.getElementById("consent");
+    const honeypotInput = document.getElementById("website");
     const success = document.getElementById("form-success");
+    const successTitle = document.getElementById("success-title");
+    const successText = document.getElementById("success-text");
     const copyButton = document.getElementById("copy-request");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const formNote = document.getElementById("form-note");
     const email = form.getAttribute("data-email") || "hello@kovaleva-law.ru";
+    const googleScriptUrl = (form.getAttribute("data-google-script") || "").trim();
     let lastRequestText = "";
+
+    if (googleScriptUrl && formNote) {
+      formNote.textContent =
+        "Заявка отправляется на защищённый сервер и сохраняется в Google Таблице. Данные не публикуются.";
+    }
 
     function setError(field, message) {
       const error = document.getElementById(field.id + "-error");
@@ -216,6 +242,60 @@
       return valid;
     }
 
+    function showSuccess(mode) {
+      form.hidden = true;
+      const formHead = document.querySelector(".form-head");
+      if (formHead) formHead.hidden = true;
+
+      if (successTitle) {
+        successTitle.textContent = mode === "google" ? "Заявка отправлена" : "Заявка готова";
+      }
+      if (successText) {
+        successText.textContent =
+          mode === "google"
+            ? "Спасибо! Заявка сохранена. Я свяжусь с вами в течение рабочего дня."
+            : "Мы открыли почтовое приложение с текстом заявки. Отправьте письмо — и я свяжусь с вами в течение рабочего дня.";
+      }
+      if (copyButton) copyButton.hidden = mode === "google";
+
+      if (success) {
+        success.hidden = false;
+        success.focus({ preventScroll: true });
+      }
+    }
+
+    function submitToGoogle(payload) {
+      if (!window.fetch) return Promise.reject(new Error("fetch is unavailable"));
+
+      const body = new URLSearchParams();
+      Object.keys(payload).forEach(function (key) {
+        body.append(key, payload[key]);
+      });
+
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timer = controller
+        ? window.setTimeout(function () {
+            controller.abort();
+          }, 12000)
+        : null;
+
+      return fetch(googleScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        body: body,
+        signal: controller ? controller.signal : undefined
+      }).then(
+        function (response) {
+          if (timer) window.clearTimeout(timer);
+          return response;
+        },
+        function (error) {
+          if (timer) window.clearTimeout(timer);
+          throw error;
+        }
+      );
+    }
+
     [nameInput, phoneInput, topicSelect].forEach(function (field) {
       field.addEventListener("input", function () {
         if (field.classList.contains("is-invalid")) {
@@ -258,17 +338,43 @@
         topic +
         "\n\nСогласие на обработку персональных данных: да";
 
+      if (honeypotInput && honeypotInput.value.trim()) {
+        showSuccess("google");
+        return;
+      }
+
       const subject = encodeURIComponent("Заявка на консультацию: " + topic);
       const body = encodeURIComponent(lastRequestText);
       const mailto = "mailto:" + email + "?subject=" + subject + "&body=" + body;
 
-      form.hidden = true;
-      const formHead = document.querySelector(".form-head");
-      if (formHead) formHead.hidden = true;
-      if (success) {
-        success.hidden = false;
-        success.focus({ preventScroll: true });
+      if (googleScriptUrl) {
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Отправляем…";
+        }
+
+        submitToGoogle({
+          name: name,
+          phone: phone,
+          topic: topic,
+          consent: "yes",
+          website: honeypotInput ? honeypotInput.value : "",
+          source: "landing",
+          page: window.location.href,
+          referrer: document.referrer || "",
+          ts: new Date().toISOString()
+        })
+          .then(function () {
+            showSuccess("google");
+          })
+          .catch(function () {
+            showSuccess("mailto");
+            window.location.href = mailto;
+          });
+        return;
       }
+
+      showSuccess("mailto");
       window.location.href = mailto;
     });
 

@@ -462,16 +462,23 @@
           </div>
 
           <!--
-            ЯНДЕКС ФОРМА:
-            1. Создайте форму на forms.yandex.ru и опубликуйте её.
-            2. Скопируйте ссылку на форму (например, https://forms.yandex.ru/u/xxxxxxxx/).
-            3. Вставьте её в data-yandex-form ниже. Скрипт сам покажет iframe
-               вместо временной формы и адаптирует высоту под телефон.
+            ФОРМА ЗАЯВКИ:
+            Вариант 1 — Google Форма:
+            1. Создайте форму в Google Диске (или запустите google/CreateConsultationForm.gs).
+            2. Скопируйте опубликованную ссылку вида https://docs.google.com/forms/d/e/.../viewform.
+            3. Вставьте её в data-google-form ниже. Скрипт покажет встроенную форму.
+
+            Вариант 2 — Яндекс Форма:
+            Вставьте ссылку в data-yandex-form. Она сработает, если data-google-form пустая.
+
+            Вариант 3 — форма сайта + Google Таблица:
+            Разверните google/SheetsBackend.gs и вставьте URL веб-приложения
+            в data-google-script у формы ниже. Заявки будут сохраняться в Google Таблице.
           -->
-          <div id="yandex-form-mount" data-yandex-form="">
+          <div id="yandex-form-mount" data-yandex-form="" data-google-form="">
             <div id="yandex-form-slot" hidden></div>
 
-            <form class="lead-form" id="lead-form" novalidate data-email="hello@kovaleva-law.ru">
+            <form class="lead-form" id="lead-form" novalidate data-email="hello@kovaleva-law.ru" data-google-script="">
               <div class="field">
                 <label for="name">Имя</label>
                 <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
@@ -500,6 +507,11 @@
                 <span class="field-error" id="topic-error" aria-live="polite"></span>
               </div>
 
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Сайт</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
               <div class="consent">
                 <input id="consent" name="consent" type="checkbox" required>
                 <label for="consent">Согласен(на) на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a>.</label>
@@ -507,13 +519,13 @@
               <span class="field-error consent-error" id="consent-error" aria-live="polite"></span>
 
               <button class="btn btn-block btn-submit" type="submit">Отправить заявку</button>
-              <p class="form-note">Нажимая кнопку, вы откроете почтовое приложение с готовым письмом. Если оно не настроено — позвоните или напишите в Telegram.</p>
+              <p class="form-note" id="form-note">Нажимая кнопку, вы откроете почтовое приложение с готовым письмом. Если оно не настроено — позвоните или напишите в Telegram.</p>
             </form>
 
             <div class="form-success" id="form-success" hidden tabindex="-1">
               <span class="success-icon" aria-hidden="true">✓</span>
-              <h3>Заявка готова</h3>
-              <p>Мы открыли почтовое приложение с текстом заявки. Отправьте письмо — и я свяжусь с вами в течение рабочего дня.</p>
+              <h3 id="success-title">Заявка готова</h3>
+              <p id="success-text">Мы открыли почтовое приложение с текстом заявки. Отправьте письмо — и я свяжусь с вами в течение рабочего дня.</p>
               <div class="success-actions">
                 <button class="btn btn-outline" type="button" id="copy-request">Скопировать текст</button>
                 <a class="link-quiet" href="https://t.me/" target="_blank" rel="noopener noreferrer">Написать в Telegram <span aria-hidden="true">↗</span></a>
