@@ -157,11 +157,18 @@
 
 Скриншоты:
 
+- [Общий превью-коллаж](screenshots/preview.png)
+- [Десктоп, вся страница](screenshots/desktop-full.png)
 - [Десктоп, первый экран](screenshots/desktop-hero.png)
-- [Телефон, первый экран](screenshots/mobile-hero.png)
+- [Ноутбук 1024 px](screenshots/laptop-hero.png)
 - [Планшет 768 px](screenshots/tablet-hero.png)
+- [Телефон, вся страница](screenshots/mobile-full.png)
+- [Телефон, первый экран](screenshots/mobile-hero.png)
 - [Мобильное меню](screenshots/mobile-menu.png)
-- [Форма после отправки](screenshots/form-success-desktop.png)
+- [Форма после отправки, десктоп](screenshots/form-success-desktop.png)
+- [Форма после отправки, телефон](screenshots/form-success-mobile.png)
+- [Политика конфиденциальности](screenshots/privacy.png)
+- [Референс, вся страница](screenshots/reference-full.png)
 
 ## 10. Публикация
 

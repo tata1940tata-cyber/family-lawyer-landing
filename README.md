@@ -48,6 +48,19 @@ python -m http.server 8080
 
 Откройте `http://localhost:8080/`.
 
+## Скриншоты
+
+Все изображения лежат в папке [`screenshots/`](screenshots/).
+
+- [`preview.png`](screenshots/preview.png) — коллаж «десктоп + телефон».
+- [`desktop-full.png`](screenshots/desktop-full.png) — вся страница на 1440 px.
+- [`mobile-full.png`](screenshots/mobile-full.png) — вся страница на 390 px.
+- [`desktop-hero.png`](screenshots/desktop-hero.png), [`laptop-hero.png`](screenshots/laptop-hero.png), [`tablet-hero.png`](screenshots/tablet-hero.png), [`mobile-hero.png`](screenshots/mobile-hero.png) — первый экран на разных ширинах.
+- [`mobile-menu.png`](screenshots/mobile-menu.png) — открытое мобильное меню.
+- [`form-success-desktop.png`](screenshots/form-success-desktop.png), [`form-success-mobile.png`](screenshots/form-success-mobile.png) — состояние после отправки формы.
+- [`privacy.png`](screenshots/privacy.png) — политика конфиденциальности.
+- [`reference-full.png`](screenshots/reference-full.png) — референс.
+
 ## Замена демо-данных
 
 1. **Имя и специализация** — в шапке, первом экране, подписи к фото и футере.
