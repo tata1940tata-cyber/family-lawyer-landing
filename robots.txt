@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ref/
+Disallow: /tools/
+
+Sitemap: https://tata1940tata-cyber.github.io/family-lawyer-landing/sitemap.xml

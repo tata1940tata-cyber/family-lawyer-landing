@@ -1,0 +1,7 @@
+ref/
+tools/
+*.odt
+assets/fonts/fonts.css
+assets/img/desk-flatlay.jpg
+.DS_Store
+Thumbs.db
