@@ -23,6 +23,7 @@
     burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
     mobileMenu.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
+    if (mobileCta) mobileCta.classList.toggle("is-hidden", open);
   }
 
   if (burger && mobileMenu) {
@@ -262,6 +263,8 @@
       const mailto = "mailto:" + email + "?subject=" + subject + "&body=" + body;
 
       form.hidden = true;
+      const formHead = document.querySelector(".form-head");
+      if (formHead) formHead.hidden = true;
       if (success) {
         success.hidden = false;
         success.focus({ preventScroll: true });
