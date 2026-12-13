@@ -83,11 +83,12 @@ python -m http.server 8080
 Основная форма уже создана и опубликована под аккаунтом заказчика:
 
 **Публичная ссылка:** [https://forms.yandex.ru/u/6b1e45c028697b82d19e5c02](https://forms.yandex.ru/u/6b1e45c028697b82d19e5c02)
+**Ссылка для встраивания (без шапки Яндекса):** `https://forms.yandex.ru/u/6b1e45c028697b82d19e5c02/?iframe=1`
 
 Она встроена в лендинг через `data-yandex-form`:
 
 ```html
-<div id="yandex-form-mount" data-yandex-form="https://forms.yandex.ru/u/6b1e45c028697b82d19e5c02" data-google-form="">
+<div id="yandex-form-mount" data-yandex-form="https://forms.yandex.ru/u/6b1e45c028697b82d19e5c02/?iframe=1" data-google-form="">
 ```
 
 Поля формы: имя, телефон с валидацией, тема обращения (развод, раздел имущества, алименты, споры о детях, другое), обязательное согласие на обработку данных. Ответы смотрите во вкладке «Ответы», выгрузка — в XLSX.
