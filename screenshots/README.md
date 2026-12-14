@@ -14,6 +14,7 @@
 | `form-success-mobile.png` | Состояние после отправки формы, телефон |
 | `privacy.png` | Страница политики конфиденциальности |
 | `yandex-form-answers.png` | Вкладка «Ответы» Яндекс Формы с реальной тестовой заявкой |
+| `yandex-email-notification.png` | Письмо-уведомление о новой заявке на почте автора формы |
 | `reference-full.png` | Референс `igolkinalawyer.tilda.ws`, вся страница |
 
 Скриншоты сняты с опубликованной версии: https://tata1940tata-cyber.github.io/family-lawyer-landing/
